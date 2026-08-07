@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opportunity Eligibility Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Gemini-powered eligibility assistant</p>
+        <h1>Scholarships, Internships & Competitions Analyzer</h1>
+        <p class="hero-copy">
+          Paste an unstructured student profile and opportunity description. Get instant structured eligibility, clear verdicts, explanations, and concrete next steps.
+        </p>
+        <div class="hero-chips">
+          <span>Fast eligibility verdicts</span>
+          <span>Guided application steps</span>
+          <span>Auto-refresh insights</span>
+        </div>
+      </div>
+      <div class="hero-badge">Societal benefit: reduce student confusion and improve access to opportunities.</div>
+      <img class="hero-visual" src="assets/hero-illustration.svg" alt="Illustration of a student opportunity dashboard" aria-hidden="true" />
+    </header>
+
+    <main>
+      <section class="input-grid">
+        <div class="panel">
+          <h2>Student profile</h2>
+          <textarea id="profileInput" placeholder="E.g. I am a third-year computer science undergraduate with 3.6 GPA, experience in AI research, volunteer teaching, and I’m interested in data science internships."></textarea>
+        </div>
+
+        <div class="panel">
+          <h2>Opportunity description</h2>
+          <textarea id="opportunityInput" placeholder="E.g. This scholarship targets low-income STEM students in the US with a minimum GPA of 3.5 and leadership experience in community projects."></textarea>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="analyzeButton" type="button">Analyze eligibility</button>
+        <div class="note">Analysis updates automatically as you type, and can also be triggered manually.</div>
+      </section>
+
+      <section id="results" class="results hidden">
+        <div class="result-summary">
+          <div class="badge" id="verdictBadge">Verdict</div>
+          <div>
+            <h2 id="verdictTitle">Eligibility Verdict</h2>
+            <p id="verdictMessage"></p>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <div class="card">
+            <h3>Detected student profile</h3>
+            <div id="profileSummary" class="summary-block"></div>
+          </div>
+          <div class="card">
+            <h3>Detected opportunity details</h3>
+            <div id="opportunitySummary" class="summary-block"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Eligibility analysis</h3>
+          <ul id="analysisPoints"></ul>
+        </div>
+
+        <div class="card">
+          <h3>Actionable recommendations</h3>
+          <ol id="recommendations"></ol>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Designed to reduce uncertainty around scholarships, internships, and competitions.</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
